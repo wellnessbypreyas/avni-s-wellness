@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avani’s Nutrition & Wellness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #f8f9fa; color: #333; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; }
+
+        /* Header / Banner */
+        .hero { background: radial-gradient(circle, #000 30%, #333 100%); color: #fff; padding: 60px 20px; text-align: center; }
+        .hero-container { display: flex; align-items: center; justify-content: space-around; max-width: 1200px; margin: auto; flex-wrap: wrap; }
+        .hero-text { max-width: 600px; }
+        .hero-text h1 { color: #f2bf5e; font-size: 3rem; margin: 0; font-weight: 700; }
+        .hero-text h1 span { color: #fff; display: block; font-size: 1.5rem; font-weight: 400; margin-top: 10px; }
+        .hero-text p { font-size: 1.2rem; color: #ccc; margin-top: 5px; }
+        .hero-img { width: 300px; max-width: 100%; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .trial-badge { display: inline-block; background-color: rgba(255,255,255,0.1); border: 2px solid #8cc63e; border-radius: 50px; padding: 10px 20px; font-weight: bold; margin-top: 20px; font-size: 1.1rem; }
+        .trial-badge span { display: block; font-size: 0.9rem; font-weight: 400; color: #aaa; }
+
+        /* General Section Styling */
+        .section { padding: 80px 20px; text-align: center; max-width: 1200px; margin: auto; }
+        .section-title { font-size: 2.5rem; font-weight: 600; color: #333; margin-bottom: 50px; position: relative; display: inline-block; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background-color: #8cc63e; margin: 10px auto; }
+
+        /* Why Choose Us */
+        .why-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .why-card { background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: left; }
+        .why-card i { color: #8cc63e; font-size: 3rem; margin-bottom: 20px; }
+        .why-card h3 { font-size: 1.5rem; font-weight: 600; margin: 0 0 10px; }
+        .why-card p { font-size: 1rem; color: #666; line-height: 1.6; }
+
+        /* Our Services */
+        .services { background-color: #fff; }
+        .services-layout { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 50px; }
+        .service-column { flex: 1; min-width: 280px; text-align: center; }
+        .service-column.left { border-right: 2px dashed #eee; padding-right: 40px; }
+        .service-column.right { border-left: 2px dashed #eee; padding-left: 40px; }
+        .middle-img { width: 250px; margin: 0 40px; }
+        .service-item { margin-bottom: 30px; }
+        .service-item i { color: #8cc63e; font-size: 2.5rem; margin-bottom: 10px; }
+        .service-item h3 { font-size: 1.4rem; font-weight: 600; margin: 0 0 10px; }
+        .service-item ul { text-align: left; display: inline-block; color: #666; line-height: 1.6; }
+        .service-item ul li::before { content: '•'; color: #8cc63e; font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+
+        /* Expert Team */
+        .expert-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .expert-card { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); display: flex; align-items: center; }
+        .expert-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-right: 20px; }
+        .expert-info { text-align: left; }
+        .expert-info h3 { font-size: 1.3rem; margin: 0 0 5px; }
+        .expert-info p { color: #666; margin: 0 0 15px; font-size: 0.9rem; }
+        .book-btn { background-color: #8cc63e; color: #fff; border: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+        .book-btn:hover { background-color: #7ab336; }
+
+        /* Healthier & Happier Section */
+        .vision { background: radial-gradient(circle, #222 10%, #000 100%); color: #fff; text-align: center; padding: 80px 20px; }
+        .vision-container { display: flex; align-items: center; justify-content: space-around; max-width: 1200px; margin: auto; flex-wrap: wrap; }
+        .vision-text { max-width: 600px; border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; padding: 40px; }
+        .vision-text p { font-size: 1.1rem; text-transform: uppercase; color: #ccc; margin: 0; letter-spacing: 2px; }
+        .vision-text h2 { font-size: 3rem; color: #8cc63e; font-weight: 700; margin: 10px 0; }
+        .vision-text span { font-size: 1.2rem; display: block; color: #ccc; }
+        .shaker-img-alt { width: 250px; }
+
+        /* Footer */
+        .footer { background-color: #222; color: #fff; padding: 40px 20px; text-align: center; font-size: 0.9rem; }
+        .footer-logo { font-size: 1.5rem; font-weight: bold; color: #f2bf5e; margin-bottom: 20px; text-transform: uppercase; }
+        .footer-info { margin-bottom: 20px; color: #aaa; }
+        .footer-info p { margin: 5px 0; }
+        .legal { color: #666; margin-top: 30px; line-height: 1.6; max-width: 800px; margin: auto; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.2rem; }
+            .hero-text h1 span { font-size: 1.2rem; }
+            .service-column { border: none; padding: 0; }
+            .service-column.left { border: none; padding: 0; }
+            .service-column.right { border: none; padding: 0; }
+            .middle-img { display: none; }
+            .expert-card { flex-direction: column; text-align: center; }
+            .expert-img { margin-right: 0; margin-bottom: 20px; }
+            .vision-text h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+             <h1>Avani’s Nutrition & Wellness <span>Weight Management Programs</span></h1>
+             <p>Weight loss and wellness journeys tailored just for you.</p>
+             <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" style="text-decoration: none; display: inline-block;">
+               <div class="trial-badge" style="cursor: pointer; transition: 0.3s; border-color: #f2bf5e;">
+                  3 Days FREE Trial Session
+                  <span style="color: #fff;">(Virtual Club, Meal Plans & Analysis)</span>
+                  <p style="font-size: 12px; margin: 5px 0 0; color: #8cc63e;">Click here to Join Now</p>
+               </div>
+             </a>
+            </div>
+            <img src="D:\normal project\study-site\1.jpeg" alt="Avani" class="hero-img"> 
+        </div>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="why-cards">
+            <div class="why-card">
+                <i class="fas fa-video"></i>
+                <h3>Virtual Club</h3>
+                <p>Enjoy one on one sessions Virtual Club, Meal Plans & Analysis.</p>
+                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn">Book a Consultation</a>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-utensils"></i>
+                <h3>Nutritious Meals</h3>
+                <p>Get the benefits of nutritious meals right at your doorstep.</p>
+                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn">Book a Consultation</a>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-weight-scale"></i>
+                <h3>Body Fat Analysis</h3>
+                <p>We analyze your body fat with advanced technology.</p>
+                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn">Book a Consultation</a>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-user-friends"></i>
+                <h3>Expert Guidance</h3>
+                <p>Our expert nutritionists guide you through your journey.</p>
+                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn">Book a Consultation</a>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn"><img src="D:\normal project\study-site\add-to-cart-icon-with-a-plus-sign-design-of-a-shopping-cart-button-sign-to-click-illustration-vector.jpg" alt="Shaker" class="middle-img"></a>
+        </div>
+    </section>
+
+    <section class="section services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-layout">
+            <div class="service-column left">
+                <div class="service-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Weight Management</h3>
+                    <ul>
+                        <li>Weight Loss</li>
+                        <li>Loss Gain</li>
+                        <li>Metabolism & Digestion</li>
+                    </ul>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-running"></i>
+                    <h3>Energy & Fitness</h3>
+                    <ul>
+                        <li>Energy</li>
+                        <li>Fitness</li>
+                        <li>Metabolism & Digestion</li>
+                    </ul>
+                </div>
+            </div>
+            <img src="D:\normal project\study-site\516UDhLzV5L._AC_UL495_SR435,495_.jpg" alt="Shaker" class="middle-img">
+            <div class="service-column right">
+                <div class="service-item">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Holistic Health</h3>
+                    <ul>
+                        <li>Skin</li>
+                        <li>Ageing</li>
+                        <li>Sleep</li>
+                        <li>Cholesterol</li>
+                    </ul>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Family Nutrition</h3>
+                    <ul>
+                        <li>Children</li>
+                        <li>Joint</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Expert Team & Booking</h2>
+        <div class="expert-cards">
+            <div class="expert-card">
+                <img src="D:\normal project\study-site\WhatsApp Image 2026-03-22 at 3.31.36 PM.jpeg" alt="Patel Preyas" class="expert-img">
+                <div class="expert-info">
+                    <h3>PREYAS PATEL</h3>
+                    <p>+91-9274468682</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn">Book a Consultation</a>
+                </div>
+            </div>
+            <div class="expert-card">
+                <img src="D:\normal project\study-site\WhatsApp Image 2026-03-22 at 3.31.35 PM.jpeg" alt="Sanjay Patel" class="expert-img">
+                <div class="expert-info">
+                    <h3>PRINCE PATEL</h3>
+                    <p>+91-9313373707</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3H9qe1kRtfMSqtd8Z3a9TaPiPnlX7UFpgJQLSDMehsG9eyg/viewform?usp=publish-editor" class="book-btn">Book a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision">
+        <div class="vision-container">
+            <img src="D:\normal project\study-site\WhatsApp Image 2026-03-22 at 3.06.57 PM.jpeg" alt="Shaker Alternate" class="shaker-img-alt">
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">BRALI GIR INDSUK</div>
+        <div class="footer-info">
+            <p>G-35, The Urbania, Umanagar-1, Patin Road, Gandhinagar</p>
+            <p>Home | Services | Mission | About Us | Contact</p>
+        </div>
+        <p class="legal">LEGAL <br> This website perform the traditional conversation positioning the user consultations, instructions for standard legal aspects.</p>
+    </footer>
+
+</body>
+</html>
